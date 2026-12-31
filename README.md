@@ -1,12 +1,46 @@
-# React + Vite
+<p>
+<a href="https://captchas.killianherzer.com">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/banner-phone.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/banner.svg#still">
+    <source media="(max-width: 600px)" srcset="docs/banner-phone.svg">
+    <img src="docs/banner.svg" width="100%" alt="A giant captcha asks to select every square with a human. The squares of the word HUMAN? are ticked one by one, and the question mark cannot make up its mind.">
+  </picture>
+</a>
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Eight absurd captchas standing between you and the proof that you are human.**
 
-Currently, two official plugins are available:
+**[Take the test](https://captchas.killianherzer.com)**. A clock is running, and your best time stays in your browser.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## From mildly strange to not a captcha at all
 
-## Expanding the ESLint configuration
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/eight-phone.webp">
+    <img src="docs/eight.webp" width="100%" alt="The eight captchas, from the least to the most strange: Wordle, hangman, card game, Morse code, patience, desktop cleanup, red button and paradox">
+  </picture>
+</p>
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+They look like the real thing on purpose: same blue header, same icons, same button. Only the question goes wrong, a little more each time. The dots are the anomaly level, and the game shows it too.
+
+Stuck? The small **i** at the bottom of each captcha gives a hint. One of them is honest about it: the answer is in the instruction.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+## How it is built
+
+Every captcha is a component on its own, in `src/components`, wrapped in the same frame. It only has to call `onValidate(true)`. The page chains them, keeps the time and never knows which one is playing.
+
+To add a ninth, write the component and add one line to `CAPTCHA_ORDER` in `src/App.jsx`.
+
+React 19, Sass, Vite.
+
+---
+
+Made by [Killian Herzer](https://killianherzer.com). Not related to Google or reCAPTCHA, and it protects nothing.
